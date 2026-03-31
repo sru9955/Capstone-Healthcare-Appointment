@@ -1,0 +1,81 @@
+<div class="register-wrapper d-flex align-items-center justify-content-center min-vh-100 bg-light">
+  <div class="card shadow-lg p-4" style="max-width:500px;width:100%;">
+    <div class="text-center mb-4">
+      <div class="mb-2">
+        <i class="bi bi-person-plus-fill text-primary" style="font-size:2.8rem;"></i>
+      </div>
+      <h2 class="fw-bold text-primary">Create Account</h2>
+      <p class="text-muted small">Register to access the Healthcare Management System</p>
+    </div>
+
+    <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" formControlName="username" placeholder="Choose a username"
+          [ngClass]="{'is-invalid': itemForm.get('username')?.invalid && itemForm.get('username')?.touched}">
+        <div class="invalid-feedback">Username is required.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+        <input type="email" class="form-control" formControlName="email" placeholder="Enter your email"
+          [ngClass]="{'is-invalid': itemForm.get('email')?.invalid && itemForm.get('email')?.touched}">
+        <div class="invalid-feedback">
+          <span *ngIf="itemForm.get('email')?.errors?.['required']">Email is required.</span>
+          <span *ngIf="itemForm.get('email')?.errors?.['email']">Enter a valid email address.</span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
+        <input type="password" class="form-control" formControlName="password" placeholder="Create a password"
+          [ngClass]="{'is-invalid': itemForm.get('password')?.invalid && itemForm.get('password')?.touched}">
+        <div class="invalid-feedback">Password is required.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Role <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="role"
+          [ngClass]="{'is-invalid': itemForm.get('role')?.invalid && itemForm.get('role')?.touched}">
+          <option value="">-- Select Role --</option>
+          <option value="PATIENT">Patient</option>
+          <option value="DOCTOR">Doctor</option>
+          <option value="RECEPTIONIST">Receptionist</option>
+        </select>
+        <div class="invalid-feedback">Role is required.</div>
+      </div>
+
+      <!-- Doctor-only fields -->
+      <div *ngIf="itemForm.get('role')?.value === 'DOCTOR'">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Specialty <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="specialty" placeholder="e.g. Cardiology"
+            [ngClass]="{'is-invalid': itemForm.get('specialty')?.invalid && itemForm.get('specialty')?.touched}">
+          <div class="invalid-feedback">Specialty is required for doctors.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Availability <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="availability" placeholder="e.g. Mon-Fri 9am-5pm"
+            [ngClass]="{'is-invalid': itemForm.get('availability')?.invalid && itemForm.get('availability')?.touched}">
+          <div class="invalid-feedback">Availability is required for doctors.</div>
+        </div>
+      </div>
+
+      <div *ngIf="successMessage" class="alert alert-success py-2 small">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="alert alert-danger py-2 small">{{ errorMessage }}</div>
+
+      <button type="submit" class="btn btn-primary w-100 fw-semibold" [disabled]="itemForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isLoading ? 'Registering...' : 'Register' }}
+      </button>
+    </form>
+
+    <hr class="my-3">
+    <p class="text-center small text-muted mb-0">
+      Already have an account?
+      <a routerLink="/login" class="text-primary fw-semibold">Login here</a>
+    </p>
+  </div>
+</div>

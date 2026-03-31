@@ -1,0 +1,67 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm" *ngIf="IsLoggin">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" routerLink="/dashboard">
+      <i class="bi bi-heart-pulse-fill me-2"></i>HealthCare HMS
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+
+        <!-- PATIENT links -->
+        <li class="nav-item" *ngIf="roleName === 'PATIENT'">
+          <a class="nav-link" routerLink="/patient-appointment" routerLinkActive="active">
+            <i class="bi bi-calendar3 me-1"></i>My Appointments
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="roleName === 'PATIENT'">
+          <a class="nav-link" routerLink="/schedule-appointment" routerLinkActive="active">
+            <i class="bi bi-calendar-plus me-1"></i>Book Appointment
+          </a>
+        </li>
+
+        <!-- DOCTOR links -->
+        <li class="nav-item" *ngIf="roleName === 'DOCTOR'">
+          <a class="nav-link" routerLink="/doctor-appointment" routerLinkActive="active">
+            <i class="bi bi-calendar2-check me-1"></i>Appointments
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="roleName === 'DOCTOR'">
+          <a class="nav-link" routerLink="/doctor-availability" routerLinkActive="active">
+            <i class="bi bi-clock-history me-1"></i>My Availability
+          </a>
+        </li>
+
+        <!-- RECEPTIONIST links -->
+        <li class="nav-item" *ngIf="roleName === 'RECEPTIONIST'">
+          <a class="nav-link" routerLink="/receptionist-appointments" routerLinkActive="active">
+            <i class="bi bi-list-check me-1"></i>All Appointments
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="roleName === 'RECEPTIONIST'">
+          <a class="nav-link" routerLink="/receptionist-schedule-appointments" routerLinkActive="active">
+            <i class="bi bi-calendar-plus me-1"></i>Schedule Appointment
+          </a>
+        </li>
+
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item d-flex align-items-center me-3">
+          <span class="badge bg-light text-dark">
+            <i class="bi bi-person-circle me-1"></i>{{ roleName }}
+          </span>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-outline-light btn-sm" (click)="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,40 @@
+<div class="login-wrapper d-flex align-items-center justify-content-center min-vh-100">
+  <div class="login-card card shadow-lg p-4" style="max-width:420px;width:100%;">
+    <div class="text-center mb-4">
+      <div class="logo-icon mb-3">
+        <i class="bi bi-heart-pulse-fill text-primary" style="font-size:3rem;"></i>
+      </div>
+      <h2 class="fw-bold text-primary">HealthCare HMS</h2>
+      <p class="text-muted small">Healthcare Appointment Management System</p>
+    </div>
+
+    <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Username</label>
+        <input type="text" class="form-control" formControlName="username" placeholder="Enter your username"
+          [ngClass]="{'is-invalid': itemForm.get('username')?.invalid && itemForm.get('username')?.touched}">
+        <div class="invalid-feedback">Username is required.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control" formControlName="password" placeholder="Enter your password"
+          [ngClass]="{'is-invalid': itemForm.get('password')?.invalid && itemForm.get('password')?.touched}">
+        <div class="invalid-feedback">Password is required.</div>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger py-2 small">{{ errorMessage }}</div>
+
+      <button type="submit" class="btn btn-primary w-100 fw-semibold" [disabled]="itemForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <hr class="my-3">
+    <p class="text-center small text-muted mb-0">
+      Don't have an account?
+      <a routerLink="/registration" class="text-primary fw-semibold">Register here</a>
+    </p>
+  </div>
+</div>
